@@ -1,0 +1,5 @@
+# 将 APP_PATH 替换为仓库绝对路径，确保 python3 指向 Python 3.11 或更新版本。
+[mcp_servers.memory_bridge]
+command = "python3"
+args = ["-B", "APP_PATH/app/bridge.py", "serve", "codex"]
+startup_timeout_sec = 30

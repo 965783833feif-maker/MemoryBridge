@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "memory_bridge": {
+      "command": "python3",
+      "args": ["-B", "APP_PATH/app/bridge.py", "serve", "gemini"]
+    }
+  }
+}

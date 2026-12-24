@@ -1,0 +1,10 @@
+{
+  "topics": {
+    "项目/示例/文档格式": ["交付文件", "文档后缀"]
+  },
+  "tools": {
+    "example-converter": ["示例转换器", "转换文档"]
+  },
+  "registry": {},
+  "sensitive_terms": ["示例内部代号"]
+}
