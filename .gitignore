@@ -13,6 +13,7 @@
 /docs/images/*
 !/docs/images/weekly-report.svg
 !/docs/images/local-memory.svg
+!/docs/images/architecture.svg
 /app/*
 !/app/*.py
 !/app/RULES.md

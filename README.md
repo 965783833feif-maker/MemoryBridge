@@ -8,7 +8,7 @@
 
 上图是模拟对话。MemoryBridge 记住了**周报格式**。这周做了什么、下周准备做什么，仍由你在新对话里提供。
 
-[工作原理](#工作原理) · [快速开始](#快速开始) · [接入客户端](#接入客户端) · [跨客户端验证](#跨客户端验证) · [隐私边界](#隐私边界) · [常见问题](#常见问题)
+[工作原理](#工作原理) · [产品架构](#产品架构) · [快速开始](#快速开始) · [接入客户端](#接入客户端) · [跨客户端验证](#跨客户端验证) · [隐私边界](#隐私边界) · [常见问题](#常见问题)
 
 ## 还可以用来做什么
 
@@ -138,6 +138,33 @@ python3 app/bridge.py pending
 确认编号后执行 `python3 app/bridge.py accept 12 --apply` 或 `python3 app/bridge.py reject 12 --apply`。把 `12` 替换成实际编号。
 
 若要清除刚才的示例，可执行 `python3 app/bridge.py forget "偏好/示例/周报格式" --apply`。这会删除该主题的全部版本与别名，请先核对主题键。
+
+</details>
+
+## 产品架构
+
+从上往下看，先找你从哪里发起操作，再看 MemoryBridge 用哪项功能处理，最后看记录存在哪个文件里。[打开架构大图](docs/images/architecture.svg)
+
+![MemoryBridge 产品架构。AI 客户端和本机终端调用本地功能，记忆与任务共用数据库，知识笔记单独保存，工具清单按需启用。图下方说明离线导入、使用统计与本地配置。](docs/images/architecture.svg)
+
+拿周报举例，同一件事可以分成三类内容。
+
+- **长期记忆**保存“先写成果，再写计划”这条长期偏好。
+- **任务交接**记录“周报初稿写到哪了、文件放在哪、下一步做什么”。接手的助手仍需要有权限打开原文件。
+- **知识笔记**保存你选中的写作指南摘要。助手可以参考它，不能据此认定你已经采用了指南中的建议。
+
+橙色虚线标出可选的**工具清单**。默认关闭，不影响记忆共享。上图展示默认个人空间的功能。使用项目空间时，知识库和工具清单不可用。
+
+<details>
+<summary><strong>从架构图找到对应的代码和本地文件</strong></summary>
+
+| 对应功能 | 代码入口 | 读取或生成的内容 |
+| --- | --- | --- |
+| MCP 接入与命令行管理 | [bridge.py](app/bridge.py) | 处理请求、选择工具、返回结果。各客户端分别启动本地进程 |
+| 记忆、检索与任务交接 | [bridge.py](app/bridge.py)、[recall.py](app/recall.py) | `memory.sqlite` 中的主题、历史版本、别名和任务快照 |
+| 知识笔记与离线导入 | [knowledge.py](app/knowledge.py)、[chatgpt_import.py](app/chatgpt_import.py) | 选中的摘句存入 `knowledge.sqlite`，不写入个人事实 |
+| 本地配置与工具清单 | [settings.py](app/settings.py)、[tool_registry.py](app/tool_registry.py) | 读取 `rules.json`，查询清单时可生成 `tool-registry.json` |
+| 使用统计 | [activity.py](app/activity.py)、[bridge.py](app/bridge.py) | 从 `audit-events.jsonl` 汇总调用次数，执行 `report` 时生成 `report.json` |
 
 </details>
 

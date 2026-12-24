@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="968" viewBox="0 0 1080 968" role="img" aria-labelledby="title desc">
+  <title id="title">MemoryBridge 产品架构</title>
+  <desc id="desc">AI 客户端通过 MCP 调用本机工具，用户也能在终端管理数据。长期记忆和接力任务共用 memory.sqlite，知识笔记单独保存到 knowledge.sqlite，可选工具清单写入 tool-registry.json。用户可以离线导入 ChatGPT 摘句，设置本地规则，查看使用统计。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #132f39 }
+    .h { font-size: 34px; font-weight: 700 }
+    .t { font-size: 27px; font-weight: 700 }
+    .label { font-size: 23px; font-weight: 650 }
+    .body { font-size: 22px; font-weight: 500; fill: #385460 }
+    .small { font-size: 20px; font-weight: 550; fill: #43606a }
+    .file { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 19px; font-weight: 600 }
+    .line { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round }
+    .green { fill: #00695c }
+    .purple { fill: #584797 }
+    .orange { fill: #9a421b }
+    .white { fill: #fff }
+    .mint { fill: #9be9d8 }
+  </style>
+  <rect width="1080" height="968" rx="26" fill="#f3f7f6"/>
+  <g transform="translate(41 30)" class="line" stroke="#007666">
+    <path d="M0 29H46M9 33V1M37 33V1M0 17Q6 14 9 6Q23 34 37 6Q40 14 46 17M16 17V29M30 17V29M23 21V29"/>
+  </g>
+  <text x="103" y="60" class="h">MemoryBridge 产品架构</text>
+  <text x="1039" y="57" text-anchor="end" class="small">默认数据目录　~/.memorybridge/</text>
+
+  <!-- Clients and terminal are separate entry points. -->
+  <g stroke="#c6d7d6" stroke-width="1.7" fill="#fff">
+    <rect x="40" y="95" width="490" height="112" rx="16"/>
+    <rect x="550" y="95" width="490" height="112" rx="16"/>
+  </g>
+  <g transform="translate(66 129)" class="line" stroke="#007666">
+    <path d="M5 0H40Q46 0 46 6V27Q46 33 40 33H19L7 43V33H5Q0 33 0 27V6Q0 0 5 0Z"/>
+    <path d="M11 12H35M11 21H25"/>
+  </g>
+  <text x="135" y="141" class="t">AI 客户端</text>
+  <text x="135" y="177" class="body">Codex、Gemini CLI 等</text>
+  <g transform="translate(577 131)" class="line" stroke="#007666">
+    <rect width="46" height="38" rx="6"/>
+    <path d="M11 11L19 19L11 27M25 27H35"/>
+  </g>
+  <text x="646" y="141" class="t">本机终端</text>
+  <text x="646" y="177" class="body">初始化、确认冲突、导出记录</text>
+  <g class="line" stroke="#51757a">
+    <path d="M164 218V266M156 226L164 218L172 226M156 258L164 266L172 258"/>
+    <path d="M683 218V266M675 226L683 218L691 226M675 258L683 266L691 258"/>
+  </g>
+  <text x="190" y="250" class="small">MCP 请求与结果</text>
+  <text x="709" y="250" class="small">命令与执行结果</text>
+
+  <!-- Logical service; each client starts its own process. -->
+  <rect x="40" y="278" width="1000" height="120" rx="17" fill="#112f38"/>
+  <text x="72" y="328" class="t white">MemoryBridge 本地服务</text>
+  <text x="72" y="366" class="body mint">在指定空间内调用工具</text>
+  <path d="M449 302V374" stroke="#52707a" stroke-width="2"/>
+  <text x="484" y="328" class="label white">本地规则与隐私检查</text>
+  <text x="484" y="366" class="body mint">过滤敏感内容，标记需要确认的记忆冲突</text>
+
+  <!-- Four capabilities share the same local entry layer. -->
+  <g class="line" stroke="#51757a">
+    <path d="M157 398V433M149 425L157 433L165 425"/>
+    <path d="M412 398V433M404 425L412 433L420 425"/>
+    <path d="M667 398V433M659 425L667 433L675 425"/>
+    <path d="M922 398V433" stroke-dasharray="5 5"/>
+    <path d="M914 425L922 433L930 425"/>
+  </g>
+  <g stroke-width="1.7">
+    <rect x="40" y="444" width="235" height="164" rx="16" fill="#e1f5ef" stroke="#a2d9ca"/>
+    <rect x="295" y="444" width="235" height="164" rx="16" fill="#e1f5ef" stroke="#a2d9ca"/>
+    <rect x="550" y="444" width="235" height="164" rx="16" fill="#eeebfb" stroke="#cdc5ec"/>
+    <rect x="805" y="444" width="235" height="164" rx="16" fill="#fff0e5" stroke="#efc4a8" stroke-dasharray="7 5"/>
+  </g>
+  <g class="line" stroke="#007666">
+    <path d="M70 472H92V503L81 495L70 503Z"/>
+    <path d="M322 480H350L342 472M350 480L342 488M350 496H322L330 488M322 496L330 504"/>
+  </g>
+  <path d="M576 474Q585 471 592 477Q599 471 608 474V500Q599 497 592 503Q585 497 576 500ZM592 477V503" class="line" stroke="#6951a5"/>
+  <g transform="translate(830 473)" class="line" stroke="#ac4919">
+    <rect width="12" height="12" rx="2"/><rect x="19" width="12" height="12" rx="2"/>
+    <rect y="19" width="12" height="12" rx="2"/><rect x="19" y="19" width="12" height="12" rx="2"/>
+  </g>
+  <g class="t">
+    <text x="109" y="497" class="green">长期记忆</text>
+    <text x="365" y="497" class="green">任务交接</text>
+    <text x="622" y="497" class="purple">知识笔记</text>
+    <text x="876" y="497" class="orange">工具清单</text>
+  </g>
+  <g class="body">
+    <text x="66" y="548">保存偏好和约定</text>
+    <text x="66" y="581">检索、回看变更</text>
+    <text x="321" y="548">记录进度和路径</text>
+    <text x="321" y="581">换个助手继续做</text>
+    <text x="576" y="548">保存和查找摘要</text>
+    <text x="576" y="581">仅作参考资料</text>
+    <text x="831" y="548">检查指定的工具</text>
+    <text x="831" y="581" class="orange">默认关闭</text>
+  </g>
+
+  <!-- Shared database, separate notes, optional inventory. -->
+  <g class="line">
+    <path d="M157 608V622Q157 635 170 635H399Q412 635 412 622V608M285 635V656M277 648L285 656L293 648" stroke="#278b7a"/>
+    <path d="M667 608V656M659 648L667 656L675 648" stroke="#8069ba"/>
+    <path d="M922 608V656" stroke="#bf6634" stroke-dasharray="5 5"/>
+    <path d="M914 648L922 656L930 648" stroke="#bf6634"/>
+  </g>
+  <g fill="#fff" stroke-width="1.7">
+    <rect x="40" y="668" width="490" height="103" rx="15" stroke="#a2d9ca"/>
+    <rect x="550" y="668" width="235" height="103" rx="15" stroke="#cdc5ec"/>
+    <rect x="805" y="668" width="235" height="103" rx="15" stroke="#efc4a8"/>
+  </g>
+  <g transform="translate(78 695)" stroke="#007666" class="line">
+    <ellipse cx="23" cy="8" rx="23" ry="8"/>
+    <path d="M0 8V39C0 51 46 51 46 39V8M0 23C0 35 46 35 46 23"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="306" y="711" class="label green">记忆与任务共用一个库</text>
+    <text x="306" y="745" class="file green">memory.sqlite</text>
+    <text x="667" y="711" class="label purple">独立知识库</text>
+    <text x="667" y="745" class="file purple">knowledge.sqlite</text>
+    <text x="922" y="711" class="label orange">清单快照</text>
+    <text x="922" y="745" class="file orange" style="font-size:18px">tool-registry.json</text>
+  </g>
+
+  <path d="M40 803H1040" stroke="#c7d9d8" stroke-width="2"/>
+  <g class="label">
+    <text x="44" y="846">离线导入</text>
+    <text x="44" y="889">使用统计</text>
+    <text x="44" y="932">本地配置</text>
+  </g>
+  <g class="body">
+    <text x="184" y="846">ChatGPT 导出文件　→　预览并选择摘句　→　确认后写入独立知识库</text>
+    <text x="184" y="889">本地调用日志　→　按客户端汇总次数　→　查看状态或生成报告</text>
+    <text x="184" y="932">rules.json　设置检索别名、追加隐私词和工具清单的扫描路径</text>
+  </g>
+</svg>
