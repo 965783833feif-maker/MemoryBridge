@@ -7,6 +7,12 @@
 !/scripts/
 !/examples/
 !/tests/
+!/docs/
+/docs/*
+!/docs/images/
+/docs/images/*
+!/docs/images/weekly-report.svg
+!/docs/images/local-memory.svg
 /app/*
 !/app/*.py
 !/app/RULES.md

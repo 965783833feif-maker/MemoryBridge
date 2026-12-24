@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="438" viewBox="0 0 960 438" role="img" aria-labelledby="title desc">
+  <title id="title">换一个 AI，沿用同一套周报格式</title>
+  <desc id="desc">在 Codex 里请 MemoryBridge 记住先写本周成果，再写下周计划。换到 Gemini CLI 后，提供这周做完的事和下周要做的事，AI 查到偏好后按这个顺序生成周报。对话为示例。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #142f38 }
+    .tag { font-size: 20px; font-weight: 650 }
+    .head { font-size: 28px; font-weight: 700 }
+    .body { font-size: 23px; font-weight: 500 }
+    .light { fill: #fff }
+    .green { fill: #00675b }
+    .amber { fill: #984013 }
+    .line { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3 }
+  </style>
+  <rect width="960" height="438" rx="24" fill="#f4f7f5"/>
+  <rect x="22" y="22" width="426" height="394" rx="19" fill="#fff" stroke="#d6e2df" stroke-width="1.5"/>
+  <rect x="512" y="22" width="426" height="394" rx="19" fill="#fff" stroke="#d6e2df" stroke-width="1.5"/>
+  <g transform="translate(48 49)">
+    <circle cx="16" cy="15" r="16" fill="#007668"/>
+    <text x="16" y="22" text-anchor="middle" class="tag light">1</text>
+    <text x="45" y="24" class="head">先在 Codex 记下偏好</text>
+    <path d="M16 56H359Q375 56 375 72V137Q375 153 359 153H35L12 168V153Q0 151 0 137V72Q0 56 16 56Z" fill="#e1f5ef"/>
+    <text x="20" y="95" class="body">请记住我的周报格式，</text>
+    <text x="20" y="130" class="body">先写成果，再写下周计划。</text>
+    <rect y="197" width="375" height="143" rx="15" fill="#f6faf9" stroke="#c1dcd6" stroke-width="1.5"/>
+    <path class="line" stroke="#007668" d="M22 220H40V244L31 238L22 244Z"/>
+    <text x="53" y="240" class="tag green">MemoryBridge 已保存</text>
+    <path stroke="#c1dcd6" d="M21 261H354"/>
+    <text x="21" y="308" class="body">周报格式</text>
+    <text x="152" y="308" class="body green">成果 → 下周计划</text>
+  </g>
+  <path d="M459 218H499M485 204L499 218L485 232" fill="none" stroke="#2b575b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(538 49)">
+    <circle cx="16" cy="15" r="16" fill="#b64c19"/>
+    <text x="16" y="22" text-anchor="middle" class="tag light">2</text>
+    <text x="45" y="24" class="head">换到 Gemini CLI 写周报</text>
+    <path d="M16 56H359Q375 56 375 72V137Q375 153 359 153H35L12 168V153Q0 151 0 137V72Q0 56 16 56Z" fill="#ffeddf"/>
+    <text x="20" y="95" class="body">本周上线搜索，下周做筛选。</text>
+    <text x="20" y="130" class="body">查一下我的格式，帮我写周报。</text>
+    <rect y="197" width="375" height="143" rx="15" fill="#fffbf7" stroke="#edd4be" stroke-width="1.5"/>
+    <path class="line" stroke="#ac4919" d="M22 220H35L42 227V244H22Z M35 220V227H42 M28 233H36 M28 238H34" style="stroke-width:2.2"/>
+    <text x="53" y="240" class="tag amber">生成的周报示例</text>
+    <text x="21" y="282" class="tag amber">本周成果</text>
+    <text x="123" y="282" class="body">上线了搜索功能。</text>
+    <text x="21" y="319" class="tag amber">下周计划</text>
+    <text x="123" y="319" class="body">增加筛选功能。</text>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="418" viewBox="0 0 960 418" role="img" aria-labelledby="title desc">
+  <title id="title">两个 AI 助手如何共用一条本地记忆</title>
+  <desc id="desc">同一台电脑上，Codex 通过自己的 MemoryBridge 进程保存周报格式。Gemini CLI 通过另一个 MemoryBridge 进程查询同一数据库，取回这条格式偏好。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #fff }
+    .title { font-size: 27px; font-weight: 700 }
+    .step { font-size: 22px; font-weight: 600 }
+    .body { font-size: 23px; font-weight: 500 }
+    .teal { fill: #82e7ce }
+    .peach { fill: #ffc196 }
+    .ink { fill: #122f38 }
+    .line { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3 }
+  </style>
+  <rect width="960" height="418" rx="24" fill="#112f38"/>
+  <path class="line" stroke="#d1e5e4" d="M37 23H65V42H37Z M51 42V48 M43 48H59" style="stroke-width:2.5"/>
+  <text x="81" y="44" class="step">同一台电脑</text>
+  <path stroke="#416069" d="M215 36H920"/>
+  <rect x="37" y="72" width="403" height="126" rx="16" fill="#1c4147" stroke="#498b82" stroke-width="1.5"/>
+  <rect x="520" y="72" width="403" height="126" rx="16" fill="#1c4147" stroke="#ad8069" stroke-width="1.5"/>
+  <g text-anchor="middle">
+    <text x="239" y="118" class="title">Codex</text>
+    <text x="721" y="118" class="title">Gemini CLI</text>
+    <text x="239" y="165" class="step teal">通过 MemoryBridge 保存</text>
+    <text x="721" y="165" class="step peach">通过 MemoryBridge 查询</text>
+  </g>
+  <path class="line" stroke="#82e7ce" d="M155 202V268M145 257L155 268L165 257"/>
+  <text x="178" y="244" class="step teal">写入偏好</text>
+  <path class="line" stroke="#ffc196" d="M639 271V205M629 216L639 205L649 216"/>
+  <text x="662" y="244" class="step peach">取回偏好</text>
+  <rect x="37" y="278" width="886" height="108" rx="16" fill="#f2faf6"/>
+  <g stroke="#00675b" class="line" transform="translate(83 304)">
+    <ellipse cx="27" cy="10" rx="27" ry="10"/>
+    <path d="M0 10V47C0 61 54 61 54 47V10 M0 28C0 42 54 42 54 28"/>
+  </g>
+  <text x="163" y="341" class="title ink">本地记忆库</text>
+  <path stroke="#a9c9c0" stroke-width="2" d="M346 301V363"/>
+  <text x="385" y="341" class="body ink">周报格式</text>
+  <path class="line" stroke="#007668" d="M498 333H530M522 325L530 333L522 341"/>
+  <text x="554" y="341" class="body ink">先写成果，再写下周计划。</text>
+</svg>
